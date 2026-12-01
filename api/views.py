@@ -2,8 +2,15 @@ from decimal import Decimal
 
 from django.db.models import DecimalField, ExpressionWrapper, F, Sum
 from django.http import JsonResponse
+from rest_framework.generics import ListCreateAPIView
 
-from .models import Person
+from .models import Person, Product
+from .serializers import ProductSerializer
+
+
+class ProductListCreateView(ListCreateAPIView):
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializer
 
 
 def _decimal_string(value):
